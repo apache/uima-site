@@ -104,15 +104,15 @@
   <h2 id="apache-uima-ruta-rule-based-text-annotation">Apache UIMA Ruta (Rule-based Text Annotation)</h2>
 
 <ul class="section-toc">
-<li><a href="#overview">Overview</a></li>
-<li><a href="#rule-language">Rule Language</a></li>
-<li><a href="#workbench">Workbench</a></li>
-<li><a href="#documentation">Documentation</a></li>
-<li><a href="#developer-information">Developer Information</a></li>
-<li><a href="#reference">Reference</a></li>
+<li><a href="#uima.ruta.overview">Overview</a></li>
+<li><a href="#uima.ruta.language">Rule Language</a></li>
+<li><a href="#uima.ruta.workbench">Workbench</a></li>
+<li><a href="#uima.ruta.documentation">Documentation</a></li>
+<li><a href="#uima.ruta.developer">Developer Information</a></li>
+<li><a href="#uima.ruta.reference">Reference</a></li>
 </ul>
 
-<h3 id="overview">Overview</h3>
+<h3 id="uima.ruta.overview">Overview</h3>
 
   <p>
     This Apache UIMA™ component consists of two major parts: An Analysis Engine, which interprets 
@@ -139,7 +139,7 @@
     </li>
   </ul>
 
-<h3 id="rule-language">Rule Language</h3>
+<h3 id="uima.ruta.language">Rule Language</h3>
 
   <p>
     The UIMA Ruta language is an imperative rule language extended with scripting elements. A rule defines a
@@ -180,7 +180,7 @@
     <li>Extensible language definition</li>  
   </ul>
 
-<h3 id="workbench">Workbench</h3>
+<h3 id="uima.ruta.workbench">Workbench</h3>
 
   <p>
    The UIMA Ruta Workbench was created to facilitate all steps in creating Analysis Engines based on the UIMA Ruta language.
@@ -218,7 +218,67 @@
       </p>    
     </li>     
   </ul>
-  <img style="width: 75%; height: 75%" src="./images/ruta/ruta_workbench.png" alt="UIMA Ruta Workbench">
+  <img style="width: 75%; height: 75%" src="./images/ruta/ruta_workbench.png" alt="UIMA Ruta Workbench">     
+
+<h3 id="uima.ruta.documentation">Documentation</h3>
+
+  <p>
+    Here, you can find the documentation for the most recent UIMA Ruta release.
+  </p>
+
+  <p><b>Latest UIMA Ruta documentation</b></p>
+  <ul>
+    <li><a href="/d/ruta-current/ruta.html">Apache UIMA Ruta Guide and Reference (v3.x)</a></li>
+    <li><a href="https://github.com/apache/uima-ruta/blob/main/RELEASE_NOTES.md">Latest release notes (v3.x)</a></li>
+  </ul>
+
+  <p>Should you require documentation for a specific version of UIMA Ruta, please check our <a href="https://svn.apache.org/repos/asf/uima/site/archive/docs/d">archive</a>.</p>
+
+<h3 id="uima.ruta.developer">Developer Information</h3>
+
+  <p>The latest version of UIMA Ruta is available via <a href="https://central.sonatype.com/artifact/org.apache.uima/ruta-core">Maven Central</a>. 
+  If you use Maven as your build tool, then you can add the basic UIMA Ruta functionality as a dependency 
+  in your pom.xml file (additionally to other UIMA dependencies)</p>
+  <pre>
+&lt;dependency&gt;
+  &lt;groupId&gt;org.apache.uima&lt;/groupId&gt;
+  &lt;artifactId&gt;ruta-core&lt;/artifactId&gt;
+  &lt;version&gt;3.5.1&lt;/version&gt;
+&lt;/dependency&gt;
+  </pre>
+  
+    For building the UIMA Ruta projects from sources, see the <a href="/d/uimaj-current/maint.html#_maven_build">maintainer guide</a>.
+    The sources can be cloned with:<br>
+    <code>git clone https://github.com/apache/uima-ruta</code>
+  
+   
+  <p>
+    The sources of the current release are available at the <a href="/downloads.html">download page</a>. 
+  </p>
+  
+
+ 
+ <h3 id="uima.ruta.reference">Reference</h3>
+
+  <p>
+    If you use UIMA Ruta to support academic research, then please consider citing the following
+    paper as appropriate:</p>
+    
+  <pre>@article{NLE:10051335,
+  author = {Kluegl, Peter and Toepfer, Martin and Beck, Philip-Daniel and Fette, Georg and Puppe, Frank},
+  title = {UIMA Ruta: Rapid development of rule-based information extraction applications},
+  journal = {Natural Language Engineering},
+  volume = {22},
+  issue = {01},
+  month = {1},
+  year = {2016},
+  issn = {1469-8110},
+  pages = {1--40},
+  numpages = {40},
+  doi = {10.1017/S1351324914000114},
+  URL = {https://journals.cambridge.org/article_S1351324914000114},
+}
+  </pre>
 
   
     <p class="page-meta">Migrated from <code>xdocs/ruta.xml</code> of the previous site.</p>
@@ -246,7 +306,7 @@
       <section>
         <h2>Apache Software Foundation</h2>
         <ul>
-          <li><a href="https://www.apache.org/">Foundation</a></li><li><a href="https://www.apache.org/licenses/">License</a></li><li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li><li><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li><li><a href="https://www.apache.org/security/">Security</a></li><li><a href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy</a></li><li><a href="https://www.apache.org/events/current-event">Events</a></li>
+          <li><a href="https://www.apache.org/">Foundation</a></li><li><a href="https://www.apache.org/licenses/">License</a></li><li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li><li><a href="https://www.apache.org/foundation/sponsors">Thanks</a></li><li><a href="https://www.apache.org/security/">Security</a></li><li><a href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy</a></li><li><a href="https://www.apache.org/events/current-event">Events</a></li>
         </ul>
       </section>
     

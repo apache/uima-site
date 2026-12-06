@@ -116,7 +116,7 @@
 					To get started with UIMA, you first have to install
 					the Apache UIMA Java SDK release package. The packages are
 					available at the UIMA
-					<a href="downloads.cgi">download page</a>
+					<a href="/downloads.html">download page</a>
 					in different data formats for different platforms.
 					Choose for example the .zip packages when you work
 					on Windows or the .tar.gz packages when you work on
@@ -141,7 +141,7 @@
 							package. To verify the download you can use the
 							signature files provided for each file. For details on
 							how to verify the download please refer to
-							"<a href="downloads.cgi#VerifyDownload">Verifying a Release Download</a>"
+							"<a href="https://www.apache.org/info/verification.html">Verifying a Release Download</a>"
 						</li>
 						<li>
 							Unzip the downloaded release package to a target directory of your
@@ -163,11 +163,30 @@
 							document of the release package.
 						</li>
 						<br>
+						<li>
+							Optional: If you want to have the UIMA
+							script files in the PATH environment
+							variable of your system you additionally
+							have to add $UIMA_HOME/bin (or for Windows
+							%UIMA_HOME%\bin) to your PATH settings.
+						</li>
+						<li>
+							Optional: To use the provided examples you
+							have to adjust the examples to your UIMA
+							installation directory. To do that, just run
+							the
+							<code>adjustExamplePaths.sh</code>
+							(or for Windows .bat) script in the
+							<code>bin</code>
+							subdirectory of your UIMA installation.
+						</li>
+					</ol>
+				</p>
 				<p>
 					Now the installation of UIMA is finished and all the
 					tooling and the examples should work properly.
 				</p>
-			</ol>
+			
 
 			<h3 id="running-the-uima-analysis-example">Running The UIMA Analysis Example</h3>
 
@@ -199,9 +218,105 @@
 				</p>
 				<p>
 					Input Directory:
-					<code>UIMA_HOME/examples/data</code>
+					<code>&lt;UIMA_HOME&gt;/examples/data</code>
 					<br>
-		</p></p>
+					Output Directory:
+					<code>&lt;UIMA_HOME&gt;/examples/data/processed</code>
+					<br>
+					AE XML Descriptor:
+					<code>
+						&lt;UIMA_HOME&gt;/examples/descriptors/analysis_engine/UIMA_Analysis_Example.xml
+					</code>
+					<br>
+				</p>
+				<p>
+					Replace &lt;UIMA_HOME&gt; above with the path of your
+					Apache UIMA installation directory. In the sample
+					screenshot below, the Apache UIMA installation
+					directory was "C:\programme\apache-uima".
+				</p>
+				<p>
+					<table width="100%">
+						<tr>
+							<td align="center" valign="middle">
+								<img src="./images/getting-started/run_config.jpg" alt="DocumentAnalyzer run configuration" border="0">
+							</td>
+						</tr>
+					</table>
+				</p>
+				<p>
+					To analyze the doccuments, click the "Run" button,
+					which should, after a brief pause, pop up an
+					"Analyzed Results" window.
+				</p>
+				<p>
+					<table width="100%">
+						<tr>
+							<td align="center" valign="middle">
+								<img src="./images/getting-started/analyzed_docs.jpg" alt="Analyzed Documents view" border="0">
+							</td>
+						</tr>
+					</table>
+				</p>
+				<p>
+					To display the analysis results for one of the
+					documents, just double-click the desired document.
+					The important one for the UIMA analysis example is
+					the Apache_UIMA.xmi file. When you open this
+					document from the result list, you will see
+					different kind of annotations such as:
+				</p>
+				<p>
+					<ul>
+						<li>EmailAddress annotations</li>
+						<li>Name annotations</li>
+						<li>PersonTitle annotations</li>
+						<li>Sentence annotations</li>
+						<li>Token annotations</li>
+					</ul>
+				</p>
+				<p>
+					When selecting the check-box for those annotations
+					the highlighting in the text for those annotations
+					can be turned on or off.
+				</p>
+				<p>
+					<table width="100%">
+						<tr>
+							<td align="center" valign="middle">
+								<img src="./images/getting-started/annotations.jpg" alt="DocumentAnalyzer annotation view" border="0">
+							</td>
+						</tr>
+					</table>
+				</p>
+				<p>
+					This concludes the exercise. You may wish to
+					experiment by submitting text of your own for
+					analysis. To do that you can use the
+					DocumentAnalyzer in the interactive mode. Just click
+					the "Interactive" button instead of the "Run" button
+					when you have entered the settings for the analysis
+					example as seen in the screenshot above.
+				</p>
+				<p>
+					After clicking the "Interactive" button to following
+					screen is displayed where you can enter your text.
+				</p>
+				<p>
+					<table width="100%">
+						<tr>
+							<td align="center" valign="middle">
+								<img src="./images/getting-started/interactive.jpg" alt="DocumentAnalyzer interactive mode" border="0">
+							</td>
+						</tr>
+					</table>
+				</p>
+				<p>
+					When clicking the "Analyze" button your text will be
+					analyzed and you will see the analysis results in
+					the annotation view in the same way as for the
+					example above.
+				</p>
 
   
     <p class="page-meta">Migrated from <code>xdocs/doc-uima-examples.xml</code> of the previous site.</p>
@@ -229,7 +344,7 @@
       <section>
         <h2>Apache Software Foundation</h2>
         <ul>
-          <li><a href="https://www.apache.org/">Foundation</a></li><li><a href="https://www.apache.org/licenses/">License</a></li><li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li><li><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li><li><a href="https://www.apache.org/security/">Security</a></li><li><a href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy</a></li><li><a href="https://www.apache.org/events/current-event">Events</a></li>
+          <li><a href="https://www.apache.org/">Foundation</a></li><li><a href="https://www.apache.org/licenses/">License</a></li><li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li><li><a href="https://www.apache.org/foundation/sponsors">Thanks</a></li><li><a href="https://www.apache.org/security/">Security</a></li><li><a href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy</a></li><li><a href="https://www.apache.org/events/current-event">Events</a></li>
         </ul>
       </section>
     
