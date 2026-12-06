@@ -1,3 +1,0 @@
-# Release documentation of old versions; the current manuals are under /docs/.
-User-agent: *
-Disallow: /downloads/releaseDocs/
