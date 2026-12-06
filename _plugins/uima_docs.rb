@@ -5,8 +5,10 @@
 #      cache (once; a tag does not move),
 #   2. renders every top-level *.adoc file in that folder as one book, embedded
 #      into the site layout instead of Asciidoctor's own page chrome,
-#   3. copies images and other assets next to the rendered books, and
-#   4. publishes an index of everything in site.data["docs_index"] for the
+#   3. copies images and other assets next to the rendered books,
+#   4. publishes the Javadoc from the binary release package next to the books, if the
+#      project configures `javadoc` and the package contains it, and
+#   5. publishes an index of everything in site.data["docs_index"] for the
 #      docs landing pages, the version switcher and the legacy redirects.
 #
 # Rendered books are cached by commit, so only a new tag or a change to the
@@ -44,6 +46,72 @@ module UimaDocs
       "webfonts" => nil,
       "docinfo" => nil,
     }
+  end
+
+  # The API documentation from a release package on the ASF distribution servers.
+  # The package is downloaded once per version, checked against its .sha512 and
+  # only the Javadoc folder is kept in the cache.
+  class Javadoc
+    # Current releases are on downloads.apache.org, all of them on the archive.
+    DIST = ["https://downloads.apache.org/uima/", "https://archive.apache.org/dist/uima/"].freeze
+
+    attr_reader :root
+
+    def initialize(project, version, cache_dir)
+      conf = project["javadoc"]
+      @package = conf["package"].gsub("{version}", version["version"].to_s)
+      @path = conf["path"].gsub("{version}", version["version"].to_s)
+      @root = File.join(cache_dir, "javadoc", "#{project["id"]}-#{version["version"]}")
+      @label = "#{project["id"]} #{version["version"]}"
+    end
+
+    # True if the package contains the Javadoc.
+    def fetch
+      marker = File.join(@root, ".uima-javadoc")
+      unless File.exist?(marker) && File.read(marker).start_with?(@package)
+        FileUtils.rm_rf(@root)
+        FileUtils.mkdir_p(@root)
+        File.write(marker, "#{@package} #{extract ? "api" : "none"}")
+      end
+      File.read(marker).end_with?(" api")
+    end
+
+    def files
+      Dir.glob("api/**/*", base: @root).reject { |rel| File.directory?(File.join(@root, rel)) }
+    end
+
+    private
+
+    def extract
+      Jekyll.logger.info "UIMA docs:", "fetching Javadoc of #{@label}"
+      zip = File.join(@root, "package.zip")
+      url = DIST.map { |base| base + @package }.find { |u| download(u, zip) }
+      raise "#{@package} not found on #{DIST.join(" or ")}" unless url
+      expected = curl_out("#{url}.sha512")[/\h{128}/] or raise "no checksum for #{url}"
+      actual = Digest::SHA512.file(zip).hexdigest
+      raise "checksum mismatch for #{url}" unless actual.casecmp?(expected)
+
+      tmp = File.join(@root, "unzip")
+      _, err, status = Open3.capture3("unzip", "-q", zip, "#{@path}/*", "-d", tmp)
+      # unzip exits with 11 if nothing matched: this release has no Javadoc in the package.
+      raise "unzip #{zip} failed: #{err}" unless status.success? || status.exitstatus == 11
+      found = Dir.exist?(File.join(tmp, @path))
+      FileUtils.mv(File.join(tmp, @path), File.join(@root, "api")) if found
+      Jekyll.logger.warn "UIMA docs:", "no Javadoc in the #{@label} package" unless found
+      found
+    ensure
+      FileUtils.rm_rf([zip, tmp].compact)
+    end
+
+    def download(url, file)
+      Open3.capture3("curl", "-fsSL", "--retry", "3", "-o", file, url)[2].success?
+    end
+
+    def curl_out(url)
+      out, err, status = Open3.capture3("curl", "-fsSL", "--retry", "3", url)
+      raise "fetching #{url} failed: #{err}" unless status.success?
+      out
+    end
   end
 
   class Source
@@ -123,8 +191,13 @@ module UimaDocs
       @base = conf["url_base"] || "/docs"
 
       site.data["docs_index"] = (site.data["docs"] || []).map do |project|
+        # The first version is the current one; versions without Javadoc of their own
+        # link to the current one's.
+        fallback_api = nil
         versions = project["versions"].each_with_index.map do |version, i|
-          build_version(site, project, version, i.zero?)
+          v = build_version(site, project, version, i.zero?, fallback_api)
+          fallback_api ||= v["api"]
+          v
         end
         { "id" => project["id"], "name" => project["name"], "summary" => project["summary"],
           "url" => "#{@base}/#{project["id"]}/", "current" => versions.first, "versions" => versions }
@@ -139,19 +212,30 @@ module UimaDocs
 
     private
 
-    def build_version(site, project, version, current)
+    def build_version(site, project, version, current, fallback_api)
       source = Source.new(project, version, @cache).fetch
       url_dir = "#{@base}/#{project["id"]}/#{version["version"]}"
       meta = project["books"] || {}
 
       source.assets.each { |rel| site.static_files << Asset.new(site, source.root, rel, url_dir) }
 
+      api = nil
+      if project["javadoc"]
+        javadoc = Javadoc.new(project, version, @cache)
+        if javadoc.fetch
+          javadoc.files.each { |rel| site.static_files << Asset.new(site, javadoc.root, rel, url_dir) }
+          api = "#{url_dir}/api/"
+        end
+      end
+      # The books link the Javadoc as `api/...`, which only works next to a Javadoc of their own.
+      link_api = api ? nil : fallback_api
+
       books = source.books.map do |book|
         rendered = render(project, version, source, book)
         conf = meta[book] || {}
         url = "#{url_dir}/#{book}.html"
         page = Jekyll::PageWithoutAFile.new(site, site.source, url_dir.delete_prefix("/"), "#{book}.html")
-        page.content = rendered["html"]
+        page.content = link_api ? rendered["html"].gsub(/(href=")api\//, "\\1#{link_api}") : rendered["html"]
         page.data.merge!(
           "permalink" => url,
           "layout" => "book",
@@ -174,13 +258,13 @@ module UimaDocs
       end
 
       { "version" => version["version"].to_s, "tag" => version["tag"], "sha" => source.sha,
-        "url" => "#{url_dir}/", "current" => current,
+        "url" => "#{url_dir}/", "current" => current, "api" => api,
         "books" => books.sort_by { |b| [b["order"], b["title"]] } }
     end
 
     def render(project, version, source, book)
       attrs = UimaDocs.attributes(project, version, book)
-      key = Digest::SHA256.hexdigest([RENDER_REVISION, source.sha, book, attrs, project["api"]].to_json)[0, 16]
+      key = Digest::SHA256.hexdigest([RENDER_REVISION, source.sha, book, attrs].to_json)[0, 16]
       cache_file = File.join(@cache, "render", "#{project["id"]}-#{version["version"]}-#{book}-#{key}.json")
       return JSON.parse(File.read(cache_file)) if File.exist?(cache_file)
 
@@ -189,7 +273,6 @@ module UimaDocs
                                   safe: :unsafe, standalone: false,
                                   base_dir: source.root, attributes: attrs)
       html = doc.convert
-      html = html.gsub(/(href=")api\//, "\\1#{project["api"]}") if project["api"]
 
       result = { "title" => strip_tags(doc.doctitle.to_s), "html" => html, "toc" => toc(doc.sections) }
       FileUtils.mkdir_p(File.dirname(cache_file))

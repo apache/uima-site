@@ -6,6 +6,7 @@ A Jekyll replacement for the Anakia-based site in `uima/site/trunk/uima-website`
 bundle install
 rake build      # site into content/, manuals fetched and rendered on first run
 rake search     # optional: Pagefind search index (needs Node)
+rake all        # build + search + static/: exactly what gets published
 rake serve      # http://localhost:4000
 UIMA_DOCS=off rake serve   # skip the manuals while working on layout
 ```
@@ -26,12 +27,15 @@ version of a project is the current one, older ones get a notice and are left ou
 of the search index.
 
 Cross-book links (`xref:ref.adoc#...`) work because all books of a version are
-siblings. `link:api/...` is pointed at the published Javadoc, which the site does
-not rebuild. The PDF editions remain release artifacts.
+siblings. The Javadoc is not rebuilt: for each version, the plugin downloads the
+binary release package from the ASF distribution servers, checks its SHA-512 and
+publishes the Javadoc it contains at `/docs/<project>/<version>/api/`, next to the
+books, so their `link:api/...` links work. Packages before UIMA Java SDK 3.7.0 have
+no Javadoc; those versions link the current one. PDF editions are not published.
 
-The generated `.htaccess` redirects `/d/<project>-current/<book>.html` to the new
-location. Everything else below `/d/` and `/downloads/` (Javadoc, PDFs, old
-manuals, slides) is not part of this repository and stays on the server as it is.
+The generated `.htaccess` redirects `/d/<project>-current/<book>.html` and
+`/d/<project>-current/api/` to the current version. The few other files below `/d/`
+and `/downloads/` are in `static/`, see below.
 
 ## Content
 
@@ -43,10 +47,21 @@ manuals, slides) is not part of this repository and stays on the server as it is
 - Migrated: all other pages and `_posts/` were converted from `xdocs/` by
   `_tools/import-xdocs.rb` and keep their old URLs. They are ordinary pages now;
   edit them directly.
+- `static/`: files that are published as they are, without going through Jekyll:
+  `d/` (documentation of DUCC, UIMA C++, the add-ons and the last Ruta and JSON I/O
+  release notes), `downloads/` (workshop slides), `doap/uima.rdf`, `KEYS`, board
+  reports and IP clearances. Copied from the old site; `rake all` adds them to
+  `content/` after the search index is built, so they are not indexed. A release
+  does not touch them: it adds a line to `_data/docs.yml`, an entry to
+  `_data/downloads.yml` and a news post.
 
 ## Publishing
 
 The site is built by a GitHub Action, not the ASF Jekyll builder, since the manuals
-need git and plugins that it does not run. `.github/workflows/stage.yml` builds every
-push to `new-site-v1` and commits the output in `content/` to the `asf-staging`
-branch, which ASF infra serves at https://uima.staged.apache.org.
+need git and plugins that it does not run. `.github/workflows/publish.yml` runs
+`rake all` and commits the output in `content/` to a branch that ASF infra serves:
+
+| Pushed to     | Published to  | Served at                        |
+|---------------|---------------|----------------------------------|
+| `main`        | `asf-site`    | https://uima.apache.org          |
+| `new-site-v1` | `asf-staging` | https://uima.staged.apache.org   |

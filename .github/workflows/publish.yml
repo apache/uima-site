@@ -1,0 +1,73 @@
+# Builds the site and commits the output to a branch that ASF infra serves:
+#   main        -> asf-site     https://uima.apache.org
+#   new-site-v1 -> asf-staging  https://uima.staged.apache.org
+# The build cannot run on the ASF Jekyll builder because the manuals need git and
+# custom plugins. The output is the Jekyll build plus static/ (see the Rakefile).
+name: Publish website
+
+on:
+  push:
+    branches: [main, new-site-v1]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      BUNDLE_WITHOUT: tools
+      JEKYLL_ENV: production
+      TARGET: ${{ github.ref_name == 'main' && 'asf-site' || 'asf-staging' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+          bundler-cache: true
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # Fetched sources and rendered manuals; the plugin re-renders only what changed.
+      - uses: actions/cache@v6
+        with:
+          path: .cache/docs
+          key: uima-docs-${{ github.run_id }}
+          restore-keys: uima-docs-
+
+      - name: Build site, search index and static files
+        run: bundle exec rake all
+
+      - name: Commit to ${{ env.TARGET }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          out="$RUNNER_TEMP/out"
+          if git fetch --depth 1 origin "$TARGET"; then
+            git worktree add -B "$TARGET" "$out" FETCH_HEAD
+          else
+            git worktree add --orphan -b "$TARGET" "$out"
+          fi
+          cd "$out"
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$GITHUB_WORKSPACE/content/." .
+          if [ "$TARGET" = asf-site ]; then
+            printf 'publish:\n  whoami: asf-site\n' > .asf.yaml
+          else
+            printf 'staging:\n  profile: ~\n  whoami: asf-staging\n' > .asf.yaml
+          fi
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Published site is unchanged"
+            exit 0
+          fi
+          git commit -q -m "Publish ${GITHUB_SHA::8}"
+          git push origin "$TARGET"

@@ -4,6 +4,11 @@
 # /docs/<id>/<version>/<book>.html. Images and other non-AsciiDoc files below
 # `path` are copied alongside. The first version listed is the current one.
 #
+# `javadoc` takes the API documentation from the binary release package on the
+# ASF distribution servers (`package` below dist/uima/, `path` inside the zip) and
+# publishes it at /docs/<id>/<version>/api/. Versions whose package has none link
+# the current version's Javadoc.
+#
 # Adding a release is one entry: the version and its git tag.
 
 - id: uimaj
@@ -11,8 +16,9 @@
   summary: The core Java framework, including uimaFIT since 3.7.0.
   repo: https://github.com/apache/uima-uimaj.git
   path: uimaj-documentation/src/docs/asciidoc
-  # Javadoc is not rebuilt by the site; `link:api/...` points at the published copy.
-  api: https://uima.apache.org/d/uimaj-current/api/
+  javadoc:
+    package: uimaj-{version}/uimaj-{version}-bin.zip
+    path: apache-uima/docs/d/api
   books:
     tug:   { title: Tutorials and User's Guides, order: 10 }
     user:  { title: User guide, order: 15 }

@@ -1,0 +1,25 @@
+## Description:
+Apache UIMA (*) software provides frameworks, tools and annotators, 
+facilitating the analysis of unstructured content such as text, audio and 
+video. (*) Unstructured Information Management Architecture.
+
+## Project Status:
+Current project status: Ongoing (low)
+Issues for the board: none
+
+## Membership Data:
+Apache UIMA was founded 2010-03-17 (15 years ago)
+There are currently 25 committers and 17 PMC members in this project.
+The Committer-to-PMC ratio is roughly 7:5.
+
+Community changes, past quarter:
+- No new PMC members. Last addition was Pablo Duboue on 2023-03-07.
+- No new committers. Last addition was Pablo Duboue on 2023-03-06.
+
+## Project Activity:
+There have been no new releases since the last board report.
+Hopefully we'll find some time in summer to release the UIMA Java SDK 3.6.1.
+
+## Community Health:
+At present, there is little activity. Occasional user activity on the mailing
+list / issue tracker / Matrix channel, but again not much overall.

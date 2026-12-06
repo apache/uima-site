@@ -45,7 +45,7 @@ layout: default
 
   <h2>Other documentation</h2>
   <p>
-    Javadoc, PDF editions and the manuals of components not listed above (UIMA-AS, DUCC, UIMACPP,
-    the addons) are still served from <a href="/documentation.html">the previous documentation page</a>.
+    {% if uimaj.current.api %}The <a href="{{ uimaj.current.api }}">Javadoc of the UIMA Java SDK {{ uimaj.current.version }}</a>
+    is published alongside its manuals.{% endif %}
   </p>
 </article>
