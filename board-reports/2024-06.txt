@@ -1,0 +1,38 @@
+## Description:
+Apache UIMA (*) software provides frameworks, tools and annotators, 
+facilitating the analysis of unstructured content such as text, audio and 
+video. (*) Unstructured Information Management Architecture.
+
+## Project Status:
+Current project status: Ongoing (low)
+Issues for the board: none
+Responses to comments:
+> Number of commits has dropped MoM since April 2024 .( from 61 in Jan 
+> and to 0 in April ) . I think it's appropriate to understand deeper 
+> about this behavior .
+UIMA is quite stable and while there are some logged bugs and feature ideas,
+there are no pressing issues.
+
+## Membership Data:
+Apache UIMA was founded 2010-03-17 (14 years ago)
+There are currently 25 committers and 17 PMC members in this project.
+The Committer-to-PMC ratio is roughly 7:5.
+
+Community changes, past quarter:
+- No new PMC members. Last addition was Pablo Duboue on 2023-03-07.
+- No new committers. Last addition was Pablo Duboue on 2023-03-06.
+
+## Project Activity:
+* No new releases since last report
+* uima-ruta-3.4.1 was released on 2024-02-08.
+* uima-ruta-3.4.0 was released on 2024-01-19.
+* uimaFIT-3.5.0 was released on 2023-11-13.
+* Pablo hosts a GSoC project related to UIMA C++
+* Pablo hosted a small UIMA intro presentation online on June 3rd 2024
+  which had 10 attendants and 20 likes to its LinkedIn announcement 
+
+## Community Health:
+Activity in particular related to UIMA C++ has picked up a bit. The
+online presentation was also an opportunity to get into contact with
+parts of the user base that is typically quiet. It might be a good idea
+to hold such live meetings every once in a while.
