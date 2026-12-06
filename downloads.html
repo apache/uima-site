@@ -77,7 +77,7 @@ layout: default
               [<a href="https://downloads.apache.org/uima/{{ r.dir }}/{{ f.file }}.sha512">sha512</a>]</span></div>
           {% endfor %}
         </td>
-        <td><a href="https://downloads.apache.org/uima/{{ r.notes }}">Release notes</a></td>
+        <td><a href="{{ r.notes }}">Release notes</a></td>
       </tr>
     {% endfor %}
     </tbody>

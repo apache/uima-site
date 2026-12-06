@@ -27,7 +27,7 @@ footer:
       - { title: Foundation,           url: "https://www.apache.org/" }
       - { title: License,              url: "https://www.apache.org/licenses/" }
       - { title: Sponsorship,          url: "https://www.apache.org/foundation/sponsorship.html" }
-      - { title: Thanks,               url: "https://www.apache.org/foundation/thanks.html" }
+      - { title: Thanks,               url: "https://www.apache.org/foundation/sponsors" }
       - { title: Security,             url: "https://www.apache.org/security/" }
       - { title: Privacy,              url: "https://privacy.apache.org/policies/privacy-policy-public.html" }
       - { title: Events,               url: "https://www.apache.org/events/current-event" }

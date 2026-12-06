@@ -26,8 +26,61 @@ render_with_liquid: false
 				   	<tr>
 				   		<td>
 				   		  <img src="./images/getting-started/pear-structure.jpg" alt="PEAR file structure" border="0">
-				   </td>
-				</tr>
+				   		</td>
+				   		<td valign="top">
+				   		  <ul>
+				   		  	<li>
+				   		  	  <p>
+				   		  	    <b>metadata</b> - The metadata folder contains the PEAR package installation descriptor 
+				   		  	    (<code>install.xml</code>) that hosts all the necessary information about the PEAR package.
+				   		  	  </p>
+				   		  	</li>
+				   		  	<li>
+				   		  	  <p>
+				   		  	    <b>desc</b> - The desc folder contains the component descriptor files e.g. analysis engine 
+				   		  	    descriptor files or aggregate analysis engine descriptor files.
+				   		  	  </p>
+				   		  	</li>
+				   		  	<li>
+				   		  	  <p>
+				   		  	    <b>src</b> - The src folder contains the component source (if it is packaged).
+				   		  	  </p>
+				   		  	</li>
+				   		  	<li>
+				   		  	  <p>
+				   		  	    <b>bin</b> - The bin folder contains the compiled classes and script files.
+				   		  	  </p>
+				   		  	</li>
+				   		  	<li>
+				   		  	  <p>
+				   		  	    <b>lib</b> - The lib folder contains dependent jar files and libraries.
+				   		  	  </p>
+				   		  	</li>
+				   		  	<li>
+				   		  	  <p>
+				   		  	    <b>doc</b> - The doc folder contains the component documentation materials.
+				   		  	  </p>
+				   		  	</li>
+				   		  	<li>
+				   		  	  <p>
+				   		  	    <b>data</b> - The data folder contains some test or example data files.
+				   		  	  </p>
+				   		  	</li>
+				   		  	<li>
+				   		  	  <p>
+				   		  	    <b>conf</b> - The conf folder contains some component configuration files.
+				   		  	  </p>
+				   		  	</li>
+				   		  	<li>
+				   		  	  <p>
+				   		  	    <b>resources</b> - The resources folder contains the component resources and dependencies.
+				   		  	  </p>
+				   		  	</li>
+				   		  </ul>
+				   		</td>
+				   	</tr>
+				   </table>
+				</p>
 				<p>
 				  The most important file in a PEAR package is the installation descriptor (<code>metadata/install.xml</code>) 
 				  that contains all the necessary information about the PEAR package. It it used to install and run the PEAR 
@@ -35,10 +88,10 @@ render_with_liquid: false
 				  Java classpath settings, UIMA datapath settings or the descriptor file that should be used to 
 				  run the PEAR package component. For more details about the installation descriptor,
 				  please refer to the UIMA documentation at 
-				  <a href="https://uima.apache.org/downloads/releaseDocs/2.2.2-incubating/docs/html/references/references.html#ugr.ref.pear.installation_descriptor">
+				  <a href="/d/uimaj-current/ref.html#ugr.ref.pear.installation_descriptor">
 				  Documented template for the installation descriptor</a>.
 				</p>					  
-			</table>
+			
 			<h2 id="generating-pear-files">Generating PEAR files</h2>
 
 				<p>
@@ -55,7 +108,7 @@ render_with_liquid: false
 				  as shown in some of the examples below. This guarantees that in each scenario the classpath settings 
 				  are interpreted correctly since an absolute path to the jar file is used. For more details about PEAR macros, 
 				  please refer to the UIMA documentation at  
-				  <a href="https://uima.apache.org/downloads/releaseDocs/2.2.2-incubating/docs/html/references/references.html#ugr.ref.pear.installation_descriptor">
+				  <a href="/d/uimaj-current/ref.html#ugr.ref.pear.installation_descriptor">
 				  Documented template for the installation descriptor</a>.  
  				</p>
 				
@@ -65,12 +118,12 @@ render_with_liquid: false
 				        <h4>PearPackaging Eclipse plugin</h4>
 				        <p>
 						  The PearPackaging Eclipse plugin is automatically installed in your Eclipse environment if you have
-						  installed the <a href="https://uima.apache.org/downloads/releaseDocs/2.2.2-incubating/docs/html/overview_and_setup/overview_and_setup.html#ugr.ovv.eclipse_setup.install_uima_eclipse_plugins">
+						  installed the <a href="/d/uimaj-current/oas.html#ugr.ovv.eclipse_setup.install_uima_eclipse_plugins">
 						  UIMA Eclipse plugins</a>. The PearPackaging plugin allows you to package a PEAR based on the content of 
 						  an eclipse project that has the UIMA nature. This plugin can for example be used in an analysis engine 
 						  development environment. I will not give more details here since this 
-						  is already explained in the <a href="https://uima.apache.org/doc-uima-annotator.html#Packaging%20the%20annotator">
-						  Getting Started: Writing My First UIMA Annotator</a> guide.
+						  is already explained in the <a href="/d/uimaj-current/tools.html#ugr.tools.pear.packager.using_eclipse_plugin">
+						  PEAR Packager section of the UIMA Tools Guide</a>.
 						</p>		        
 				    </li>
 				    <li>
@@ -82,24 +135,24 @@ render_with_liquid: false
 						</p>
 						<p>
 				  			<table cellpadding="10"><tr><td bgcolor="lightgrey">
-				   			<pre>!-- PEAR packaging Ant task --
-packagePear
+				   			<pre>&lt;!-- PEAR packaging Ant task --&gt;
+&lt;packagePear
    componentID="SampleAnnotator"
    mainComponentDesc="desc/mainComponentDesc.xml"
    classpath="$main_root/pearClasspahtEntry;$main_root/anotherPearClasspahtEntry"
    datapath="$main_root/resources"
    mainComponentDir="/home/user/workspace/SampeAnntotator"
-   targetDir="/home/user/pearArchive"
+   targetDir="/home/user/pearArchive"&gt;
 
-   envVar name="ENV_VAR_NO1" value="value1"/
-   envVar name="ENV_VAR_NO2" value="value2"/
+   &lt;envVar name="ENV_VAR_NO1" value="value1"/&gt;
+   &lt;envVar name="ENV_VAR_NO2" value="value2"/&gt;
 
-/packagePear</pre>
+&lt;/packagePear&gt;</pre>
 				   			</td></tr></table>
 				 		</p>
 						<p>
 						  For additional information on how to integrate the PEAR packaging Ant task, please refer to the 
-						  <a href="d/uima-addons-current/PearPackagingAntTask/PearPackagingAntTaskUserGuide.html">
+						  <a href="/d/uima-addons-current/PearPackagingAntTask/PearPackagingAntTaskUserGuide.html">
 						  PEAR packaging Ant task documentation</a>.
 						</p>
 				        
@@ -113,37 +166,37 @@ packagePear
 					</p>
 					<p>	  
 				  		<table cellpadding="10"><tr><td bgcolor="lightgrey">
-				   		<pre>!-- PEAR packaging Maven plugin --
-build
- plugins
+				   		<pre>&lt;!-- PEAR packaging Maven plugin --&gt;
+&lt;build&gt;
+ &lt;plugins&gt;
   ...
-  plugin
-    groupIdorg.apache.uima/groupId
-    artifactIdPearPackagingMavenPlugin/artifactId
-    extensionstrue/extensions
-    executions
-      execution
-        phasepackage/phase
-        configuration
-           classpath$main_root/lib/sample.jar/classpath
-           mainComponentDescdesc/${project.artifactId}.xml/mainComponentDesc
-           componentId${project.artifactId}/componentId
-           datapath$main_root/resources/datapath
-        /configuration
-        goals
-          goalpackage/goal
-        /goals
-      /execution
-    /executions
-  /plugin
+  &lt;plugin&gt;
+    &lt;groupId&gt;org.apache.uima&lt;/groupId&gt;
+    &lt;artifactId&gt;PearPackagingMavenPlugin&lt;/artifactId&gt;
+    &lt;extensions&gt;true&lt;/extensions&gt;
+    &lt;executions&gt;
+      &lt;execution&gt;
+        &lt;phase&gt;package&lt;/phase&gt;
+        &lt;configuration&gt;
+           &lt;classpath&gt;$main_root/lib/sample.jar&lt;/classpath&gt;
+           &lt;mainComponentDesc&gt;desc/${project.artifactId}.xml&lt;/mainComponentDesc&gt;
+           &lt;componentId&gt;${project.artifactId}&lt;/componentId&gt;
+           &lt;datapath&gt;$main_root/resources&lt;/datapath&gt;
+        &lt;/configuration&gt;
+        &lt;goals&gt;
+          &lt;goal&gt;package&lt;/goal&gt;
+        &lt;/goals&gt;
+      &lt;/execution&gt;
+    &lt;/executions&gt;
+  &lt;/plugin&gt;
   ...
- /plugins
-/build</pre>
+ &lt;/plugins&gt;
+&lt;/build&gt;</pre>
 				   		</td></tr></table>
 						</p>
 						<p>
 						   For additional information how to integrate the PEAR packaging Maven plugin, please refer to the 
-						   <a href="d/uima-addons-current/PearPackagingMavenPlugin/PearPackagingMavenPluginUserGuide.html">
+						   <a href="/d/uimaj-current/tools.html#ugr.tools.pear.packager.maven.plugin.usage">
 						   PEAR packaging Maven plugin documentation</a>.
 						</p>				        
 				    </li>
@@ -152,7 +205,7 @@ build
 				        <p>	  
 						  The PearPackaging command line can be used if scripting should be used to create PEAR packages.
 						  Details about how to use the PearPackaging command line is available in the UIMA documentation at
-						  <a href="d/uimaj-current/tools.html#ugr.tools.pear.packager.using_command_line">
+						  <a href="/d/uimaj-current/tools.html#ugr.tools.pear.packager.using_command_line">
 						  Using the PEAR command line packager</a>. 
 						</p>  
 				    </li>
@@ -163,9 +216,9 @@ build
 						  API can be used. With that API it is either possible to create complete PEAR packages or to create the PEAR
 						  packages step by step - first create the installation descriptor and later package the PEAR. Detailed
 						  information about the PEAR packaging API is available in the UIMA documentation at
-						  <a href="d/uimaj-current/references/references.html#ugr.ref.pear.packaging_into_1_file">
+						  <a href="/d/uimaj-current/ref.html#ugr.ref.pear.packaging_into_1_file">
 						   Packaging the PEAR structure into one file</a> and in the 
-						   <a href="d/uimaj-current/api/index.html?org/apache/uima/pear/tools/PackageCreator.html">
+						   <a href="/d/uimaj-current/api/index.html?org/apache/uima/pear/tools/PackageCreator.html">
 						   PEAR packaging API JavaDocs</a>.
 						</p>				        
 				    </li>
@@ -199,7 +252,7 @@ build
 				   PEAR package descriptor is a special UIMA descriptor that can be used to run installed PEAR packages in every
 				   UIMA application out of the box. For details about the PEAR descriptor, please refer to the 
 				   UIMA documentation at
-				   <a href="d/uimaj-current/references/references.html#ugr.ref.pear.specifier">
+				   <a href="/d/uimaj-current/ref.html#ugr.ref.pear.specifier">
 				   PEAR package descriptor</a>.
 				</p>
 				<p>
@@ -215,11 +268,13 @@ build
 				  	     performed and the installation and verification results are displayed. Out of the tool
 				  	     it is directly possible to test the installed PEAR package using the Cas Visual Debugger (CVD).
 				  	     For more details about the PEAR Installer, please refer to the UIMA documentation at
-				  	     <a href="d/uimaj-current/tools/tools.html#ugr.tools.pear.installer">
+				  	     <a href="/d/uimaj-current/tools.html#ugr.tools.pear.installer">
 				  	     PEAR Installer User's Guide</a>. 
 				  	  </p>
 				  	  <p>
 				  	    <img src="./images/getting-started/pear-installer.jpg" alt="PEAR installer" border="0">
+				  	  </p>
+				  	</li>
 				  	<li>
 				  	  <h4>PEAR API</h4>
 				  	  <p>
@@ -227,23 +282,23 @@ build
 				  	     with a custom application. With the PEAR API it is possible to install PEAR packages 
 				  	     to a given installation directory and to optionally verify the installed packages.
 				  	     Details about the PEAR API are available in the UIMA documentation at 
-				  		 <a href="d/uimaj-current/references/references.html#ugr.ref.pear.installing_pear_using_API">
+				  		 <a href="/d/uimaj-current/ref.html#ugr.ref.pear.installing_pear_using_api">
 				  		 Installing a PEAR file using the PEAR APIs</a>.
 				  	  </p>
 				  	</li>
-				  </p>
-				</li>
-			</ul>
+				  </ul>
+				</p>
+			
 			<h2 id="running-installed-pear-files">Running installed PEAR files</h2>
 
 			  <p>
 			    The UIMA framework has an integrated PEAR runtime to run installed PEAR packages out of the box.
 			    For this, the PEAR runtime makes use of the PEAR's installation descriptor settings. 
 			    To use the PEAR runtime, the generated 
-			    <a href="d/uimaj-current/references/references.html#ugr.ref.pear.specifier">
+			    <a href="/d/uimaj-current/ref.html#ugr.ref.pear.specifier">
 				PEAR package descriptor</a> must be used to integrate or run PEAR components. The PEAR package descriptor	
 				is generated in the main component root directory of the installed PEAR package during the PEAR installation.
-			    As PEAR package descriptor name of <code>componentID_pear.xml</code> is used. 
+			    As PEAR package descriptor name of <code>&lt;componentID&gt;_pear.xml</code> is used. 
 			  </p>
 			  <p>
 			    The PEAR package descriptor can be used like an analysis engine descriptor. It can be added 
@@ -253,12 +308,10 @@ build
 			    and datapath settings.
 			  </p>
 			  <p>
-			     <table align="center">
-<tr>
-<td>
+			     <table align="center"><tr><td>
    	   		       <img src="./images/getting-started/cvd-load-pear.jpg" alt="CVD load PEAR" border="0">
-</td>
-			  </tr>
+   	   		     </td></tr></table>
+			  </p>
 			  <p>
 			    The PEAR package descriptor can also be added to an aggregate analysis engine descriptor as one of the 
 			    delegates. Therefore, a PEAR can easily be integrated into an analysis chain. But note, the integrated PEAR
@@ -269,37 +322,35 @@ build
 			  </p>
 			  <p>	  
 			  	<table cellpadding="10" align="center"><tr><td bgcolor="lightgrey">
-					<pre>analysisEngineDescription xmlns="https://uima.apache.org/resourceSpecifier"
-    frameworkImplementationorg.apache.uima.java/frameworkImplementation
-    primitivefalse/primitive
-    delegateAnalysisEngineSpecifiers
-      delegateAnalysisEngine key="AE"
-          import location="./AnalysisEngine/AnalysisEngine1.xml"/
-      /delegateAnalysisEngine
-      delegateAnalysisEngine key="PEAR"
-            import location="./RegExAnnotator/RegExAnnotator_pear.xml"/
-        /delegateAnalysisEngine
-    /delegateAnalysisEngineSpecifiers
-    analysisEngineMetaData
-        namePEAR aggregate/name
-        descriptioncombines tow PEARs/description
-        version1.0/version
-        configurationParameters/
-        configurationParameterSettings/
-        flowConstraints
-            fixedFlow
-              nodeAE/node
-              nodePEAR/node
-            /fixedFlow
-        /flowConstraints
+					<pre>&lt;analysisEngineDescription xmlns="https://uima.apache.org/resourceSpecifier"&gt;
+    &lt;frameworkImplementation&gt;org.apache.uima.java&lt;/frameworkImplementation&gt;
+    &lt;primitive&gt;false&lt;/primitive&gt;
+    &lt;delegateAnalysisEngineSpecifiers&gt;
+      &lt;delegateAnalysisEngine key="AE"&gt;
+          &lt;import location="./AnalysisEngine/AnalysisEngine1.xml"/&gt;
+      &lt;/delegateAnalysisEngine&gt;
+      &lt;delegateAnalysisEngine key="PEAR"&gt;
+            &lt;import location="./RegExAnnotator/RegExAnnotator_pear.xml"/&gt;
+        &lt;/delegateAnalysisEngine&gt;
+    &lt;/delegateAnalysisEngineSpecifiers&gt;
+    &lt;analysisEngineMetaData&gt;
+        &lt;name&gt;PEAR aggregate&lt;/name&gt;
+        &lt;description&gt;combines tow PEARs&lt;/description&gt;
+        &lt;version&gt;1.0&lt;/version&gt;
+        &lt;configurationParameters/&gt;
+        &lt;configurationParameterSettings/&gt;
+        &lt;flowConstraints&gt;
+            &lt;fixedFlow&gt;
+              &lt;node&gt;AE&lt;/node&gt;
+              &lt;node&gt;PEAR&lt;/node&gt;
+            &lt;/fixedFlow&gt;
+        &lt;/flowConstraints&gt;
 ...</pre>
 			    </td></tr></table>
 			  </p>
 			  <p>
 			    There's a complete example of how to install a PEAR package
                 and how to run it using the UIMA framework API
-			    <a href="d/uimaj-current/references/references.html#ugr.ref.pear.installing_pear_using_API">
+			    <a href="/d/uimaj-current/ref.html#ugr.ref.pear.installing_pear_using_api">
 			    in the UIMA documentation</a> .
-			  </p>	
-			</table>
-		</p></p></p>
+			  </p>

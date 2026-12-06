@@ -39,9 +39,14 @@ def clean(text)
 end
 
 # Turns <section>/<subsection> into headings and the remaining Anakia tags into HTML.
+# The section's own id if it has one, so that links into the old pages keep working.
+def section_id(s)
+  s["id"].to_s.strip.empty? ? slug(clean(s["name"])) : s["id"].strip
+end
+
 def convert_body(body, page_title)
   body.css("subsectionToc").each do |toc|
-    items = toc.parent.css("> subsection").map { |sub| %(<li><a href="##{slug(clean(sub["name"]))}">#{clean(sub["name"])}</a></li>) }
+    items = toc.parent.css("> subsection").map { |sub| %(<li><a href="##{section_id(sub)}">#{clean(sub["name"])}</a></li>) }
     toc.replace(%(<ul class="section-toc">#{items.join}</ul>))
   end
   # Innermost first, so that replacing a section does not detach unprocessed children.
@@ -49,10 +54,18 @@ def convert_body(body, page_title)
     level = { "section" => 2, "subsection" => 3, "subsubsection" => 4 }[s.name]
     name = clean(s["name"])
     # A section repeating the page title is dropped (the layout shows the title) and its
-    # subsections move up a level.
+    # subsections move up a level. An explicit id is kept as an anchor.
     level -= 1 if s.name != "section" && clean(s.ancestors("section").first&.[]("name")) == page_title
-    heading = (name.empty? || (s.name == "section" && name == page_title)) ? "" : %(<h#{level} id="#{slug(name)}">#{name}</h#{level}>\n)
-    s.replace(heading + s.inner_html)
+    heading = if name.empty? || (s.name == "section" && name == page_title)
+                s["id"].to_s.strip.empty? ? "" : %(<a id="#{s["id"].strip}"></a>\n)
+              else
+                %(<h#{level} id="#{section_id(s)}">#{name}</h#{level}>\n)
+              end
+    # Move the children rather than re-parsing their serialised HTML: the XML parser
+    # would read a <br> as an unclosed element and drop everything after it.
+    s.add_previous_sibling(heading) unless heading.empty?
+    s.children.to_a.each { |c| s.add_previous_sibling(c) }
+    s.remove
   end
   body.css("sectionToc").each(&:remove)
   body.css("note").each { |n| n.name = "div"; n["class"] = "notice" }

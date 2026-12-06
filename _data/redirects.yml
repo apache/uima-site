@@ -7,6 +7,8 @@
 - { from: mail-lists.html,           to: /get-involved.html#mailing-lists }
 - { from: contribution-policy.html,  to: /get-involved.html#contributing }
 - { from: security_report.html,      to: "https://www.apache.org/security/" }
+- { from: news.html,                 to: /news/ }
+- { from: downloads.cgi,             to: /downloads.html }
 
 # Superseded by the maintainer guide
 - { from: one-time-setup.html,               to: "maint:_maintainer_setup" }
@@ -50,3 +52,10 @@
 # Replaced by the authoritative ASF sources
 - { from: team-list.html,                    to: "https://projects.apache.org/committee.html?uima" }
 - { from: management.html,                   to: "https://www.apache.org/foundation/how-it-works/#pmc" }
+
+# Retired: unmaintained add-ons and sandbox, outdated tutorials and conventions
+- { from: sandbox.html,                      to: "https://github.com/apache/uima-addons" }
+- { from: annotators.html,                   to: /ecosystem.html }
+- { from: codeConventions.html,              to: /develop.html }
+- { from: doc-uima-annotator.html,           to: /d/uimaj-current/tug.html#ugr.tug.aae }
+- { from: toolsServers.html,                 to: /d/uimaj-current/tools.html }

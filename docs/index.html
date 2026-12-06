@@ -32,9 +32,11 @@ layout: default
   </div>
 
   <h2>Getting started</h2>
+  {% assign uimaj = site.data.docs_index | where: "id", "uimaj" | first %}
+  {% assign tug = uimaj.current.books | where: "id", "tug" | first %}
   <ul>
     <li><a href="/doc-uima-why.html">Why UIMA?</a></li>
-    <li><a href="/doc-uima-annotator.html">Writing your first annotator</a></li>
+    {% if tug %}<li><a href="{{ tug.url }}#ugr.tug.aae">Writing your first annotator</a> (Tutorials and Users' Guides)</li>{% endif %}
     <li><a href="/doc-uima-examples.html">Running the examples</a></li>
     <li><a href="/doc-uimaj-cookbook.html">UIMA Java cookbook</a></li>
     <li><a href="/doc-uima-pears.html">PEAR packages</a></li>
