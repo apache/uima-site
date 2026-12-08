@@ -55,6 +55,7 @@ RewriteRule ^decisions\.html$ https://www.apache.org/foundation/how-it-works/#de
 RewriteRule ^communication\.html$ https://www.apache.org/foundation/how-it-works/#communication [R=301,NE,L]
 RewriteRule ^team-list\.html$ https://projects.apache.org/committee.html?uima [R=301,NE,L]
 RewriteRule ^management\.html$ https://www.apache.org/foundation/how-it-works/#pmc [R=301,NE,L]
+RewriteRule ^privacy-policy\.html$ https://privacy.apache.org/policies/privacy-policy-public.html [R=301,NE,L]
 RewriteRule ^sandbox\.html$ https://github.com/apache/uima-addons [R=301,NE,L]
 RewriteRule ^annotators\.html$ /ecosystem.html [R=301,NE,L]
 RewriteRule ^codeConventions\.html$ /develop.html [R=301,NE,L]
