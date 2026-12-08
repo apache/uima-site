@@ -33,6 +33,15 @@ github:
     merge:   true
     rebase:  false
   del_branch_on_merge: true
+  rulesets:
+    - name: "Branch Protection"
+      type: branch
+      branches:
+        includes:
+          - "main"
+        excludes: []
+      restrict_deletion: true
+      restrict_force_push: true
   protected_branches: {}
 
 notifications:
