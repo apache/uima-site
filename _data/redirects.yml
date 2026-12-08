@@ -52,6 +52,7 @@
 # Replaced by the authoritative ASF sources
 - { from: team-list.html,                    to: "https://projects.apache.org/committee.html?uima" }
 - { from: management.html,                   to: "https://www.apache.org/foundation/how-it-works/#pmc" }
+- { from: privacy-policy.html,               to: "https://privacy.apache.org/policies/privacy-policy-public.html" }
 
 # Retired: unmaintained add-ons and sandbox, outdated tutorials and conventions
 - { from: sandbox.html,                      to: "https://github.com/apache/uima-addons" }
